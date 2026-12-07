@@ -246,7 +246,7 @@ body.menu-open { overflow: hidden; }
   .hero__media { width: min(100%, 31rem, 62svh); justify-self: end; margin-right: clamp(1rem, 3vw, 3.5rem); }
   .hero__badge { left: -3.2rem; bottom: 3rem; }
   .hero__side {
-    display: block; position: absolute; right: -2.6rem; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%);
+    display: block; position: absolute; right: -2.6rem; top: 36%; writing-mode: vertical-rl; transform: translateY(-50%);
     font-size: .64rem; letter-spacing: .5em; text-transform: uppercase; color: var(--cafe); white-space: nowrap;
   }
 }
@@ -591,3 +591,96 @@ body.menu-open { overflow: hidden; }
 }
 
 .nb { white-space: nowrap; }
+
+/* =========================================================
+   HERO · elementos do trabalho da Dra.
+   ========================================================= */
+.hero { padding-bottom: clamp(7.5rem, 14vw, 10.5rem); }
+.hero__text, .hero__media { position: relative; z-index: 1; }
+.hero__nota { margin-top: 2.1rem; font-size: .82rem; letter-spacing: .04em; color: var(--grafite); }
+.hero__nota strong { font-weight: 500; }
+.hero__nota .stars { margin-right: .5rem; color: var(--caramelo); }
+
+/* mini antes e depois, em movimento contínuo */
+.mini {
+  position: absolute; left: -.7rem; bottom: 1.4rem; z-index: 2; width: 7.6rem; padding: .35rem .35rem .6rem; background: var(--creme-2);
+  box-shadow: 0 22px 44px -22px rgba(43, 36, 33, .6);
+}
+.mini__ba { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1c1715; }
+.mini__ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.mini__antes { clip-path: inset(0 50% 0 0); animation: miniClip 6.5s var(--ease-io) infinite alternate; }
+.mini__fio { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--creme); animation: miniFio 6.5s var(--ease-io) infinite alternate; }
+.mini__fio::after { content: ""; position: absolute; left: 50%; top: 50%; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid var(--creme); background: rgba(43, 36, 33, .4); transform: translate(-50%, -50%); }
+@keyframes miniClip { 0%, 14% { clip-path: inset(0 20% 0 0); } 86%, 100% { clip-path: inset(0 80% 0 0); } }
+@keyframes miniFio { 0%, 14% { left: 80%; } 86%, 100% { left: 20%; } }
+.mini__txt { display: block; padding-top: .5rem; text-align: center; font-size: .5rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--cafe); line-height: 1.5; }
+.mini__txt em { display: block; font-family: var(--serif); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--grafite); line-height: 1.2; }
+.mini:hover .mini__txt em { color: var(--cafe); }
+@media (min-width: 960px) { .mini { left: auto; right: -2.2rem; bottom: 2.6rem; width: 9.4rem; } }
+
+/* traço de análise de perfil */
+.tracado { display: none; }
+@media (min-width: 1200px) {
+  .tracado {
+    display: block; position: absolute; z-index: 0; left: 44.5%; top: 47%; height: min(60svh, 33rem); aspect-ratio: 1 / 2; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .tracado svg { width: 100%; height: 100%; overflow: visible; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }
+  .tracado__perfil { stroke: var(--ouro); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 3.4s var(--ease-io) .7s; }
+  .js .tracado__perfil { stroke-dashoffset: 1; }
+  .js.is-loaded .tracado__perfil { stroke-dashoffset: 0; }
+  .tracado__guia { stroke: var(--caramelo); stroke-width: 1; stroke-dasharray: .012 .014; opacity: .55; transition: opacity 1.2s var(--ease) 2.4s; }
+  .tracado__pontos circle { fill: var(--creme); stroke: var(--cafe); stroke-width: 1.2; }
+  .tracado__pontos path { stroke: var(--ouro); stroke-width: 1; }
+  .tracado__pontos g, .tracado__rot { transition: opacity 1s var(--ease); transition-delay: calc(2.9s + var(--i) * .35s); }
+  .js .tracado__guia, .js .tracado__pontos g, .js .tracado__rot { opacity: 0; }
+  .js.is-loaded .tracado__guia { opacity: .55; }
+  .js.is-loaded .tracado__pontos g, .js.is-loaded .tracado__rot { opacity: 1; }
+  .tracado__rot { position: absolute; transform: translateY(-50%); padding-left: .5rem; font-size: .5rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--cafe); white-space: nowrap; }
+  .tracado__rot--b { transform: translateX(-50%); padding: .4rem 0 0; }
+}
+
+/* faixa de especialidades */
+.faixa { position: relative; overflow: hidden; padding: 1.05rem 0; background: var(--creme); border-block: 1px solid rgba(201, 162, 124, .5); }
+.faixa__trilho { display: flex; width: max-content; animation: faixa 55s linear infinite; }
+.faixa:hover .faixa__trilho { animation-play-state: paused; }
+.faixa ul { display: flex; flex: none; }
+.faixa li { display: flex; align-items: center; white-space: nowrap; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); line-height: 1.3; color: var(--cafe); }
+.faixa li::after { content: ""; flex: none; width: .38rem; height: .38rem; margin: 0 clamp(1.3rem, 3vw, 2.6rem); border: 1px solid var(--ouro); transform: rotate(45deg); }
+@keyframes faixa { to { transform: translateX(-50%); } }
+
+/* =========================================================
+   TRANSIÇÕES ENTRE SEÇÕES
+   ========================================================= */
+.manifesto, .sobre, .trat, .galeria, .espaco, .proposito, .depo, .contato { position: relative; }
+.curva {
+  position: absolute; left: -8%; right: -8%; bottom: -1px; z-index: 2; height: clamp(2.6rem, 6.6vw, 6.4rem); background: var(--cor);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; transform: scaleY(var(--k, 1)); pointer-events: none; will-change: transform;
+}
+.curva::before { content: ""; position: absolute; inset: -.75rem 0 0; border-top: 1px solid var(--ouro); border-radius: inherit; opacity: .6; }
+.curva--creme, .curva--hero { --cor: var(--creme); }
+.curva--nude { --cor: var(--nude); }
+.curva--cafe { --cor: var(--cafe); }
+.curva--grafite { --cor: var(--grafite); }
+[data-epoca="natal"] .curva--hero, [data-epoca="anonovo"] .curva--hero { --cor: var(--grafite); }
+.sobre, .perfil, .trat, .galeria, .proposito, .depo, .contato { padding-bottom: calc(var(--sec) + clamp(1.5rem, 4vw, 4rem)); }
+.epoca { padding-bottom: clamp(7.5rem, 14vw, 11rem); }
+.epoca::after { display: none; }
+.perfil::before { bottom: clamp(2rem, 5vw, 5rem); }
+.sobre { background: linear-gradient(180deg, var(--creme) 0, var(--creme-2) 18rem); }
+.proposito { background: linear-gradient(180deg, var(--creme) 0, var(--creme-2) 18rem); }
+
+.fio { position: absolute; left: 50%; top: calc(clamp(4.5rem, 10vw, 7.5rem) / -2); z-index: 3; width: .6rem; height: clamp(4.5rem, 10vw, 7.5rem); margin-left: -.3rem; clip-path: inset(0 0 calc((1 - var(--k, 1)) * 100%) 0); pointer-events: none; }
+.fio::before { content: ""; position: absolute; left: 50%; top: 0; bottom: .5rem; width: 1px; background: linear-gradient(180deg, rgba(201, 162, 124, 0), var(--ouro) 30%); }
+.fio::after { content: ""; position: absolute; left: 50%; bottom: .08rem; width: .4rem; height: .4rem; border: 1px solid var(--ouro); transform: translateX(-50%) rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .tracado__perfil { stroke-dashoffset: 0 !important; }
+  .js .tracado__guia { opacity: .55 !important; }
+  .js .tracado__pontos g, .js .tracado__rot { opacity: 1 !important; }
+}
+
+/* as curvas passam das laterais de propósito: corta só no eixo horizontal */
+html { overflow-x: clip; }
+.sobre, .trat, .proposito, .depo, .contato { overflow-x: clip; }
+@media (min-width: 1200px) and (max-width: 1399px) { .tracado { left: 42%; height: min(52svh, 27rem); } }

@@ -95,6 +95,23 @@
   /* ---------- Parallax leve ---------- */
   var pxEls = reduce ? [] : $$('[data-parallax]');
   var ticking = false;
+
+  /* transições entre seções: a curva da próxima seção sobe e o fio dourado se desenha conforme a rolagem */
+  var curvas = reduce ? [] : $$('[data-curva]');
+  var fios = reduce ? [] : $$('[data-fio]');
+  var suave = function (p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); };
+  var transicoes = function (vh) {
+    curvas.forEach(function (c) {
+      var base = c.parentElement.getBoundingClientRect().bottom;
+      if (base < -40 || base > vh + 200) return;
+      c.style.setProperty('--k', (0.22 + 0.78 * suave((vh - base + 60) / (vh * 0.5))).toFixed(3));
+    });
+    fios.forEach(function (f) {
+      var topo = f.parentElement.getBoundingClientRect().top;
+      if (topo < -200 || topo > vh + 200) return;
+      f.style.setProperty('--k', suave((vh * 0.92 - topo) / (vh * 0.42)).toFixed(3));
+    });
+  };
   var parallax = function () {
     var vh = window.innerHeight;
     pxEls.forEach(function (img) {
@@ -104,11 +121,12 @@
       var forca = parseFloat(img.getAttribute('data-parallax'));
       img.style.setProperty('--py', (-p * forca).toFixed(1) + 'px');
     });
+    transicoes(vh);
     ticking = false;
   };
   window.addEventListener('scroll', function () {
     onScrollNav();
-    if (!ticking && pxEls.length) { ticking = true; requestAnimationFrame(parallax); }
+    if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
   }, { passive: true });
   window.addEventListener('resize', parallax, { passive: true });
   parallax();
